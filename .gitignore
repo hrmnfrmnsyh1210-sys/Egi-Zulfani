@@ -1,0 +1,16 @@
+# Dependencies
+node_modules/
+.pnpm-store/
+
+# Nuxt build / generate
+.nuxt/
+.output/
+dist
+dist/
+
+# Logs & OS
+*.log
+.DS_Store
+.env
+.env.*
+!.env.example

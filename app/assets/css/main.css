@@ -1,0 +1,359 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: #0B0B0B;
+    color: #F5F1E8;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    @apply bg-obsidian text-ivory overflow-x-hidden;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: 'Cinzel', Georgia, serif;
+  }
+
+  ::selection {
+    background-color: rgba(201, 162, 39, 0.32);
+    color: #F5F1E8;
+  }
+
+  :focus-visible {
+    outline: 2px solid #F5D77A;
+    outline-offset: 2px;
+  }
+}
+
+/* Subtle diagonal architectural motif with soft ambient depth */
+.bg-motif-diagonal {
+  background-image:
+    radial-gradient(ellipse 65% 45% at 50% 0%, rgba(201, 162, 39, 0.08), transparent 70%),
+    repeating-linear-gradient(
+      -45deg,
+      rgba(201, 162, 39, 0.03) 0px,
+      rgba(201, 162, 39, 0.03) 1px,
+      transparent 1px,
+      transparent 30px
+    );
+}
+
+.bg-motif-diagonal-light {
+  background-image:
+    radial-gradient(ellipse 60% 40% at 50% 0%, rgba(201, 162, 39, 0.09), transparent 70%),
+    repeating-linear-gradient(
+      -45deg,
+      rgba(11, 11, 11, 0.025) 0px,
+      rgba(11, 11, 11, 0.025) 1px,
+      transparent 1px,
+      transparent 30px
+    );
+}
+
+/* Metallic gold text */
+.text-gold-gradient {
+  background: linear-gradient(135deg, #C9A227 0%, #F5D77A 48%, #C9A227 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Thin gold frame */
+.gold-frame {
+  border: 1px solid rgba(201, 162, 39, 0.32);
+  transition: border-color 350ms ease, box-shadow 350ms ease;
+}
+
+.gold-frame:hover {
+  border-color: rgba(245, 215, 122, 0.55);
+}
+
+.gold-frame-hover {
+  border: 1px solid rgba(201, 162, 39, 0.25);
+  transition:
+    border-color 350ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 350ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 350ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.gold-frame-hover:hover {
+  border-color: rgba(245, 215, 122, 0.72);
+  transform: translateY(-4px);
+  box-shadow: 0 18px 38px -18px rgba(201, 162, 39, 0.34);
+}
+
+/* Subtle diagonal sheen sweep on card hover */
+.card-sheen {
+  position: relative;
+  overflow: hidden;
+}
+
+.card-sheen::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    115deg,
+    transparent 20%,
+    rgba(245, 215, 122, 0.08) 48%,
+    rgba(255, 255, 255, 0.04) 52%,
+    transparent 75%
+  );
+  transform: translateX(-120%);
+  transition: transform 750ms cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+
+.card-sheen:hover::after {
+  transform: translateX(120%);
+}
+
+/* Subtle shimmer on gold accent lines */
+@keyframes goldShimmer {
+  0% {
+    background-position: -200% center;
+  }
+  100% {
+    background-position: 200% center;
+  }
+}
+
+.gold-line-shimmer {
+  height: 1.5px;
+  background-image: linear-gradient(
+    90deg,
+    rgba(201, 162, 39, 0.12) 0%,
+    rgba(201, 162, 39, 0.75) 35%,
+    #F5D77A 50%,
+    rgba(201, 162, 39, 0.75) 65%,
+    rgba(201, 162, 39, 0.12) 100%
+  );
+  background-size: 200% 100%;
+  animation: goldShimmer 6.5s linear infinite;
+}
+
+/* Ambient float & drift keyframes */
+@keyframes floatSlow {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-7px);
+  }
+}
+
+@keyframes driftSlow {
+  0%, 100% {
+    transform: translateY(-50%) rotate(0deg) scale(1);
+  }
+  50% {
+    transform: translateY(-52%) rotate(2.5deg) scale(1.03);
+  }
+}
+
+@keyframes pulseAura {
+  0%, 100% {
+    opacity: 0.45;
+    transform: scale(0.96);
+  }
+  50% {
+    opacity: 0.8;
+    transform: scale(1.04);
+  }
+}
+
+@keyframes waRipple {
+  0% {
+    transform: scale(1);
+    opacity: 0.55;
+  }
+  100% {
+    transform: scale(1.65);
+    opacity: 0;
+  }
+}
+
+@keyframes heroEnter {
+  from {
+    opacity: 0;
+    transform: translateY(22px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-float-slow {
+  animation: floatSlow 6s ease-in-out infinite;
+}
+
+.animate-drift-slow {
+  animation: driftSlow 18s ease-in-out infinite;
+}
+
+.animate-pulse-aura {
+  animation: pulseAura 5s ease-in-out infinite;
+}
+
+.wa-pulse-ring {
+  position: relative;
+}
+
+.wa-pulse-ring::before {
+  content: '';
+  position: absolute;
+  inset: -2px;
+  border-radius: 9999px;
+  border: 1.5px solid rgba(37, 211, 102, 0.7);
+  animation: waRipple 2.4s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+  pointer-events: none;
+}
+
+/* Hero staggered mount choreography */
+.hero-stagger {
+  opacity: 0;
+  animation: heroEnter 800ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.hero-delay-1 { animation-delay: 80ms; }
+.hero-delay-2 { animation-delay: 200ms; }
+.hero-delay-3 { animation-delay: 320ms; }
+.hero-delay-4 { animation-delay: 440ms; }
+.hero-delay-5 { animation-delay: 560ms; }
+.hero-delay-6 { animation-delay: 680ms; }
+
+/* Animated underline for navbar links */
+.nav-link-animated {
+  position: relative;
+  padding-bottom: 4px;
+}
+
+.nav-link-animated::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  height: 1.5px;
+  width: 100%;
+  background: linear-gradient(90deg, #C9A227, #F5D77A);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 300ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.nav-link-animated:hover::after,
+.nav-link-animated:focus-visible::after {
+  transform: scaleX(1);
+}
+
+/* Transparent scale of justice watermark */
+.watermark-scales {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 240' fill='none' stroke='%23C9A227' stroke-width='1.5' stroke-opacity='0.065'%3E%3Ccircle cx='120' cy='120' r='108'/%3E%3Ccircle cx='120' cy='120' r='96' stroke-dasharray='4 6'/%3E%3Cpath d='M120 42v144M86 186h68M98 186l4-10h36l4 10M62 82h116'/%3E%3Cpath d='M62 82l-20 46h40L62 82zM178 82l-20 46h40l-20-46z'/%3E%3Cpath d='M42 128c0 11 9 18 20 18s20-7 20-18M158 128c0 11 9 18 20 18s20-7 20-18'/%3E%3Ccircle cx='120' cy='42' r='6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: contain;
+}
+
+/* Scroll reveal animations (variants + stagger support) */
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition:
+    opacity 720ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 720ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+
+.reveal-left {
+  transform: translateX(-28px);
+}
+
+.reveal-right {
+  transform: translateX(28px);
+}
+
+.reveal-scale {
+  transform: scale(0.95) translateY(16px);
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translate(0, 0) scale(1);
+}
+
+.reveal-delay-1 { transition-delay: 80ms; }
+.reveal-delay-2 { transition-delay: 160ms; }
+.reveal-delay-3 { transition-delay: 240ms; }
+.reveal-delay-4 { transition-delay: 320ms; }
+.reveal-delay-5 { transition-delay: 400ms; }
+.reveal-delay-6 { transition-delay: 480ms; }
+
+/* Respect prefers-reduced-motion */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .gold-line-shimmer,
+  .animate-float-slow,
+  .animate-drift-slow,
+  .animate-pulse-aura,
+  .wa-pulse-ring::before,
+  .hero-stagger {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .reveal {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+
+  .card-sheen::after {
+    display: none;
+  }
+
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Primary & secondary button styles with fluid sheen & hover lift */
+@layer components {
+  .btn-primary {
+    @apply relative inline-flex items-center justify-center gap-2 overflow-hidden rounded-md bg-crimson px-6 py-3.5 text-sm font-semibold tracking-wide text-ivory transition-all duration-300 hover:-translate-y-0.5 hover:bg-crimson-hover hover:shadow-[0_12px_28px_-10px_rgba(179,18,27,0.65)] active:translate-y-0 focus-visible:ring-2 focus-visible:ring-gold-light;
+  }
+
+  .btn-primary::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(115deg, transparent 25%, rgba(255, 255, 255, 0.18) 50%, transparent 75%);
+    transform: translateX(-120%);
+    transition: transform 600ms cubic-bezier(0.22, 1, 0.36, 1);
+    pointer-events: none;
+  }
+
+  .btn-primary:hover::after {
+    transform: translateX(120%);
+  }
+
+  .btn-outline-gold {
+    @apply inline-flex items-center justify-center gap-2 rounded-md border border-gold/70 bg-transparent px-6 py-3.5 text-sm font-semibold tracking-wide text-gold-light transition-all duration-300 hover:-translate-y-0.5 hover:border-gold-light hover:bg-gold/10 hover:shadow-[0_10px_24px_-12px_rgba(201,162,39,0.5)] active:translate-y-0;
+  }
+
+  .container-site {
+    @apply mx-auto w-full max-w-6xl px-5 sm:px-6 lg:px-8;
+  }
+}

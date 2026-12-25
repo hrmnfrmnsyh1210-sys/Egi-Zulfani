@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" role="img" aria-label="Logo placeholder Egi Zulfani, S.H., CPM. &amp; Rekan">
+  <defs>
+    <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#9A7816" />
+      <stop offset="35%" stop-color="#F5D77A" />
+      <stop offset="65%" stop-color="#C9A227" />
+      <stop offset="100%" stop-color="#9A7816" />
+    </linearGradient>
+    <linearGradient id="crimsonGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#D11A24" />
+      <stop offset="100%" stop-color="#8E0D15" />
+    </linearGradient>
+  </defs>
+
+  <!-- Outer crest ring -->
+  <circle cx="80" cy="80" r="76" fill="#0B0B0B" stroke="url(#goldGrad)" stroke-width="2.5" />
+  <circle cx="80" cy="80" r="68" fill="none" stroke="url(#goldGrad)" stroke-width="1" stroke-opacity="0.65" />
+
+  <!-- Subtle Justice Scale Emblem -->
+  <g stroke="url(#goldGrad)" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Top finial & pillar -->
+    <circle cx="80" cy="24" r="3.5" fill="url(#goldGrad)" stroke="none" />
+    <line x1="80" y1="28" x2="80" y2="54" />
+    <line x1="80" y1="108" x2="80" y2="128" />
+    <!-- Base pedestal -->
+    <path d="M58 132h44M66 126h28" />
+    <!-- Crossbar -->
+    <path d="M40 42h80" />
+    <!-- Left pan -->
+    <path d="M40 42l-12 26h24L40 42z" stroke-width="1.6" />
+    <path d="M28 68c0 6.5 5.4 11 12 11s12-4.5 12-11" fill="url(#goldGrad)" fill-opacity="0.18" stroke-width="1.8" />
+    <!-- Right pan -->
+    <path d="M120 42l-12 26h24l-12-26z" stroke-width="1.6" />
+    <path d="M108 68c0 6.5 5.4 11 12 11s12-4.5 12-11" fill="url(#goldGrad)" fill-opacity="0.18" stroke-width="1.8" />
+  </g>
+
+  <!-- Central monogram backdrop -->
+  <circle cx="80" cy="82" r="28" fill="#0B0B0B" stroke="url(#goldGrad)" stroke-width="1.4" />
+
+  <!-- Red "EZ" Initials -->
+  <text
+    x="80"
+    y="93"
+    text-anchor="middle"
+    font-family="Cinzel, Georgia, serif"
+    font-weight="700"
+    font-size="31"
+    letter-spacing="1.5"
+    fill="url(#crimsonGrad)"
+  >EZ</text>
+</svg>

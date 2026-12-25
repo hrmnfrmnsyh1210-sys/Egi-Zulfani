@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 480" role="img" aria-label="Foto placeholder anggota tim">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#171717" />
+      <stop offset="100%" stop-color="#0B0B0B" />
+    </linearGradient>
+    <linearGradient id="gold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#C9A227" stop-opacity="0.65" />
+      <stop offset="50%" stop-color="#F5D77A" stop-opacity="0.85" />
+      <stop offset="100%" stop-color="#9A7816" stop-opacity="0.55" />
+    </linearGradient>
+  </defs>
+  <rect width="400" height="480" fill="url(#bg)" />
+  <rect x="18" y="18" width="364" height="444" fill="none" stroke="url(#gold)" stroke-width="1" stroke-opacity="0.55" />
+  <g fill="#C9A227" fill-opacity="0.22" stroke="#C9A227" stroke-opacity="0.45" stroke-width="1.5">
+    <circle cx="200" cy="182" r="56" />
+    <path d="M98 378c0-56.3 45.7-102 102-102s102 45.7 102 102" />
+  </g>
+  <text x="200" y="426" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" letter-spacing="3" fill="#CEC7B8" fill-opacity="0.7">FOTO PLACEHOLDER</text>
+</svg>
